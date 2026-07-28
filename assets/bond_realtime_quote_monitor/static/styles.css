@@ -105,6 +105,23 @@ h2 {
   white-space: nowrap;
 }
 
+.refresh-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#refreshInterval {
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--text);
+  padding: 0 8px;
+}
+
 .status-dot {
   width: 9px;
   height: 9px;

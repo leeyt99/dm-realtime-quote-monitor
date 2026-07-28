@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import math
 import mimetypes
@@ -201,13 +202,21 @@ def normalize_columns(frame: pd.DataFrame) -> pd.DataFrame:
 def create_client(config: RuntimeConfig) -> DMQuantApiClient:
     if not config.app_key or not config.app_secret:
         raise ValueError("缺少 DM API 凭据：请设置 DM_APP_KEY / DM_APP_SECRET，或填写 credentials.local.json")
-    return DMQuantApiClient(
-        app_key=config.app_key,
-        app_secret=config.app_secret,
-        base_url=os.getenv("DM_BASE_URL") or os.getenv("INNO_BASE_URL") or None,
-        timeout=20,
-        pythonic=True,
-    )
+    signature = inspect.signature(DMQuantApiClient)
+    params = signature.parameters
+    kwargs: dict[str, Any] = {
+        "app_key": config.app_key,
+        "pythonic": True,
+    }
+    if "app_secret" in params:
+        kwargs["app_secret"] = config.app_secret
+    else:
+        kwargs["sm4_key"] = config.app_secret
+    if "base_url" in params:
+        kwargs["base_url"] = os.getenv("DM_BASE_URL") or os.getenv("INNO_BASE_URL") or None
+    if "timeout" in params:
+        kwargs["timeout"] = 20
+    return DMQuantApiClient(**kwargs)
 
 
 def load_bond_universe(path: Path, max_bonds: int = 0) -> list[dict[str, Any]]:

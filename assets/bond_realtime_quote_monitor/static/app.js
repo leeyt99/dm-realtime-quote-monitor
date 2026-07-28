@@ -5,6 +5,8 @@ const state = {
   quotedOnly: false,
   sortKey: "broker_bid_yield",
   sortDirection: "asc",
+  refreshTimer: null,
+  refreshing: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -42,10 +44,16 @@ async function fetchDashboard() {
 }
 
 async function triggerRefresh() {
+  if (state.refreshing) return;
+  state.refreshing = true;
   $("refreshButton").disabled = true;
-  await fetch("/api/refresh", { method: "POST" });
-  await waitForRefresh();
-  $("refreshButton").disabled = false;
+  try {
+    await fetch("/api/refresh", { method: "POST" });
+    await waitForRefresh();
+  } finally {
+    $("refreshButton").disabled = false;
+    state.refreshing = false;
+  }
 }
 
 async function waitForRefresh(maxAttempts = 90) {
@@ -198,6 +206,16 @@ $("sortDirection").addEventListener("click", () => {
   $("sortDirection").dataset.direction = state.sortDirection;
   $("sortDirection").textContent = state.sortDirection === "asc" ? "升序" : "降序";
   renderTable();
+});
+$("refreshInterval").addEventListener("change", (event) => {
+  const interval = Number(event.target.value);
+  if (state.refreshTimer) {
+    clearInterval(state.refreshTimer);
+    state.refreshTimer = null;
+  }
+  if (Number.isFinite(interval) && interval > 0) {
+    state.refreshTimer = setInterval(triggerRefresh, interval);
+  }
 });
 $("groupTabs").addEventListener("click", (event) => {
   const button = event.target.closest("button[data-group]");

@@ -8,7 +8,7 @@ This skill is standardized from the bundled app template:
 assets/bond_realtime_quote_monitor
 ```
 
-The app reads:
+The app reads a user-provided bond universe workbook:
 
 ```text
 /path/to/新债券代码.xlsx
@@ -26,7 +26,7 @@ The app reads:
 - One non-empty code equals one security ID.
 - Duplicates are removed while preserving first-seen group order.
 
-Existing sample workbook contained 46 bonds across these columns.
+If the user uploads or pastes a plain list of bond codes, create this workbook for them and place each code into the appropriate group column when the group is known. If the group is unknown, ask the user to confirm the group or place the code into the closest agreed column.
 
 ## DM API
 
@@ -90,6 +90,15 @@ Backend responsibilities:
 
 Standard refresh mode is `page_open_once`: the frontend triggers one refresh on initial page load, then users refresh manually.
 
+When the user confirms a refresh frequency, use the visible browser control:
+
+- manual
+- 1 minute
+- 5 minutes
+- 10 minutes
+
+Do not add hidden polling. Every automatic interval consumes one DM realtime quote request per 200 bonds.
+
 ## Frontend Behavior
 
 The dashboard should include:
@@ -102,6 +111,7 @@ The dashboard should include:
   - quoted-only toggle
   - sort select
   - ascending/descending toggle
+  - refresh interval select: manual, 1 minute, 5 minutes, 10 minutes
 - quote table:
   - group
   - bond name/code/issuer

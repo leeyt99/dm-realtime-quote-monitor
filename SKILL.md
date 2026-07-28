@@ -5,7 +5,7 @@ description: Build, run, customize, or troubleshoot a local DM Quant API bond re
 
 # DM Realtime Quote Monitor
 
-Use this skill to generate or operate a local browser monitor for DM bond realtime broker quotes. The bundled app template reads an Excel bond universe, calls DM's realtime quote endpoint once on page open or manual refresh, and serves a static dashboard on localhost.
+Use this skill to generate or operate a local browser monitor for DM bond realtime broker quotes. The user supplies their own bond codes and chooses a refresh frequency such as manual, 1 minute, 5 minutes, or 10 minutes. The bundled app template reads an Excel bond universe, calls DM's realtime quote endpoint, and serves a static dashboard on localhost.
 
 ## Quick Start
 
@@ -27,16 +27,18 @@ If the monitor already exists, prefer editing that existing app in place instead
 
 ## Required Workflow
 
-1. Read `references/realtime-quote-monitor.md` before changing endpoint paths, Excel schema, refresh behavior, or UI fields.
-2. Resolve the Excel bond universe. The template expects sheet `债券代码` and columns `国债代码`, `国开代码`, `地方债`.
-3. Confirm DM credentials are available through CLI args, environment variables, or local `credentials.local.json`.
-4. Start the server with `python server.py`; use another port with `--port` if 8810 is occupied.
-5. Verify locally:
+1. Confirm the bond codes to monitor. If the user uploads/pastes codes, create or update an Excel workbook with sheet `债券代码` and columns `国债代码`, `国开代码`, `地方债`.
+2. Confirm refresh frequency before running the monitor: manual, 1 minute, 5 minutes, or 10 minutes.
+3. Read `references/realtime-quote-monitor.md` before changing endpoint paths, Excel schema, refresh behavior, or UI fields.
+4. Confirm DM credentials are available through CLI args, environment variables, or local `credentials.local.json`.
+5. Start the server with `python server.py`; use another port with `--port` if 8810 is occupied.
+6. In the browser, select the confirmed refresh frequency from the refresh dropdown.
+7. Verify locally:
    - `GET /api/health` returns JSON.
    - `GET /api/dashboard` returns status and the Excel workbook path.
    - `POST /api/refresh` triggers one DM API refresh.
    - The browser screen renders KPI cards, group tabs, filters, sort controls, and quote rows.
-6. Avoid automatic polling unless the user explicitly asks. DM realtime quote calls consume API quota, so the standard behavior is page-open refresh plus manual refresh.
+8. Avoid silent background polling. Automatic refresh is allowed only after the user chooses a visible interval, because DM realtime quote calls consume API quota.
 
 ## App Contract
 
@@ -62,7 +64,7 @@ The generated app must provide:
 - For new bond groups, update both Excel parsing in `load_bond_universe()` and front-end group ranking/color display.
 - For additional quote fields, add the DM field name to `QUOTE_FIELDS`, normalize camelCase to snake_case in `normalize_columns()`, then render it in `static/app.js`.
 - For larger universes, keep batching at 200 securities per DM request unless the DM manual says otherwise.
-- For auto-refresh, add an explicit interval control and a visible quota warning. Do not silently poll in the background.
+- For auto-refresh, use the visible refresh interval control. Do not silently poll in the background.
 - For UI changes, keep the screen dense, operational, and table-first. This is a trading/monitoring tool, not a landing page.
 
 ## Validation

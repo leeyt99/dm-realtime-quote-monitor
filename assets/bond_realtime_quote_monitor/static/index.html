@@ -20,6 +20,15 @@
           <span id="statusDot" class="status-dot"></span>
           <span id="statusText">等待连接</span>
           <strong id="clockText">--</strong>
+          <label class="refresh-control" title="自动刷新频率">
+            <span>刷新</span>
+            <select id="refreshInterval" aria-label="自动刷新频率">
+              <option value="0">手动</option>
+              <option value="60000">1分钟</option>
+              <option value="300000">5分钟</option>
+              <option value="600000">10分钟</option>
+            </select>
+          </label>
           <button id="refreshButton" title="手动刷新" aria-label="手动刷新">↻</button>
         </div>
       </header>

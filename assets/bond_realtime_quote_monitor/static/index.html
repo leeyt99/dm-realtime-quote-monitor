@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>债券实时经纪商报价监控屏</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">DM</div>
+          <div>
+            <h1>债券实时经纪商报价监控屏</h1>
+            <p id="accountName">--</p>
+          </div>
+        </div>
+        <div class="status-strip">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">等待连接</span>
+          <strong id="clockText">--</strong>
+          <button id="refreshButton" title="手动刷新" aria-label="手动刷新">↻</button>
+        </div>
+      </header>
+
+      <section id="summaryGrid" class="summary-grid"></section>
+
+      <section class="toolbar">
+        <div id="groupTabs" class="group-tabs"></div>
+        <div class="controls">
+          <input id="searchInput" type="search" placeholder="搜索代码 / 简称 / 发行人" />
+          <label class="check">
+            <input id="quotedOnly" type="checkbox" />
+            <span>只看有报价</span>
+          </label>
+          <select id="sortSelect" aria-label="排序字段">
+            <option value="broker_bid_yield">报买收益率</option>
+            <option value="broker_ofr_yield">报卖收益率</option>
+            <option value="broker_bid_net_price">报买净价</option>
+            <option value="broker_ofr_net_price">报卖净价</option>
+            <option value="broker_bid_yield_sub_ofr">收益率价差</option>
+            <option value="bond_group">债券板块</option>
+            <option value="security_id">债券代码</option>
+          </select>
+          <button id="sortDirection" data-direction="asc">升序</button>
+        </div>
+      </section>
+
+      <section class="table-panel">
+        <div class="table-head">
+          <div>
+            <h2>经纪商报买 / 报卖</h2>
+            <p id="tableMeta">--</p>
+          </div>
+          <div id="visibleCount" class="count-pill">--</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>板块</th>
+                <th>债券</th>
+                <th>剩余期限</th>
+                <th>报买收益率</th>
+                <th>报卖收益率</th>
+                <th>收益率价差</th>
+                <th>报买净价</th>
+                <th>报卖净价</th>
+                <th>买量/卖量</th>
+                <th>报价时间</th>
+              </tr>
+            </thead>
+            <tbody id="quoteBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

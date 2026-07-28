@@ -1,0 +1,9 @@
+credentials.local.json
+**/credentials.local.json
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.venv/
+output/
+outputs/

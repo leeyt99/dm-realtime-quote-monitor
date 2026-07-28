@@ -1,0 +1,6 @@
+interface:
+  display_name: "DM Realtime Quote Monitor"
+  short_description: "DM bond broker quote dashboard builder"
+  default_prompt: "Use $dm-realtime-quote-monitor to build or run a DM bond realtime quote dashboard from an Excel bond universe."
+policy:
+  allow_implicit_invocation: true
